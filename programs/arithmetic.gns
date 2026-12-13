@@ -1,0 +1,13 @@
+; Program 1: Arithmetic
+; Demonstrates immediate loading, arithmetic, and output.
+    LI R0, 10
+    LI R1, 20
+    ADD R2, R0, R1
+    OUT R2          ; 30
+    SUB R3, R2, R0
+    OUT R3          ; 20
+    MUL R4, R0, R1
+    OUT R4          ; 200
+    DIV R5, R4, R0
+    OUT R5          ; 20
+    HALT

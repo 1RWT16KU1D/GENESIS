@@ -1,0 +1,8 @@
+*.o
+*.bin
+mvm32
+assembler
+test_vm
+test_memory
+test_assembler
+test_integration

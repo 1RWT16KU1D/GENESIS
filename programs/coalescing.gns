@@ -1,0 +1,51 @@
+; Program 5: Memory Coalescing Demonstration
+; Heap size is 3072 bytes (512..3583), with 8-byte header+footer overhead per block.
+;
+; Sequence:
+; 1. Allocate three blocks: A (1000 B), B (1000 B), C (900 B).
+;    Remaining tail free block is only 140 bytes.
+; 2. Free A, then free B -> B coalesces backward with A into a single 2008-byte free block.
+;    (Without coalescing, the largest free block would be 1000 bytes and 1500 would fail.)
+; 3. Allocate D (1500 B) -> succeeds at A's original address (516)!
+; 4. Store and load 999 in D to verify the coalesced block is writable/readable.
+; 5. Free C, then free D -> D coalesces forward with C and the tail into the full 3064-byte heap.
+; 6. Allocate E (3000 B) -> succeeds at 516, proving full-heap coalescing.
+; 7. Free E.
+
+    LI R0, 1000
+    ALLOC R1, R0    ; A = 516  (size 1000)
+    OUT R1
+
+    ALLOC R2, R0    ; B = 1524 (size 1000)
+    OUT R2
+
+    LI R0, 900
+    ALLOC R3, R0    ; C = 2532 (size 900)
+    OUT R3
+
+    ; Free A then B -> backward coalescing merges A + B into 2008 bytes at 516
+    FREE R1
+    FREE R2
+
+    ; Request 1500 bytes (impossible without coalescing!)
+    LI R4, 1500
+    ALLOC R5, R4    ; D = 516
+    OUT R5
+
+    ; Verify D is usable
+    LI R7, 999
+    ST R7, [R5+0]
+    LD R7, [R5+0]
+    OUT R7          ; 999
+
+    ; Free C then D -> forward coalescing merges D + C + tail into 3064 bytes
+    FREE R3
+    FREE R5
+
+    ; Request 3000 bytes (impossible without full coalescing!)
+    LI R4, 3000
+    ALLOC R6, R4    ; E = 516
+    OUT R6
+
+    FREE R6
+    HALT

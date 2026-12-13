@@ -1,0 +1,19 @@
+; Program 2: Fibonacci
+; Generates the first ten Fibonacci numbers:
+; 0, 1, 1, 2, 3, 5, 8, 13, 21, 34
+    LI R0, 0        ; fib(n-2)
+    LI R1, 1        ; fib(n-1)
+    LI R2, 10       ; remaining count
+    LI R3, 0        ; zero constant for loop check
+
+loop:
+    BEQ R2, R3, done
+    OUT R0
+    ADD R4, R0, R1  ; next = a + b
+    MOV R0, R1      ; a = b
+    MOV R1, R4      ; b = next
+    ADDI R2, R2, -1 ; count--
+    JMP loop
+
+done:
+    HALT

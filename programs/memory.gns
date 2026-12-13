@@ -1,0 +1,20 @@
+; Program 3: Memory Operations
+; Demonstrates storing and loading 32-bit values in virtual RAM (static data & stack).
+    LI R0, 0        ; base of static data region (0..511)
+    LI R1, 100
+    LI R2, -250
+    ST R1, [R0+0]
+    ST R2, [R0+4]
+
+    LD R3, [R0+0]
+    LD R4, [R0+4]
+    OUT R3          ; 100
+    OUT R4          ; -250
+
+    PUSH R3
+    PUSH R4
+    POP R5
+    POP R6
+    OUT R5          ; -250
+    OUT R6          ; 100
+    HALT

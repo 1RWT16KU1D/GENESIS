@@ -1,0 +1,23 @@
+; Program 4: Dynamic Memory Allocation
+; Demonstrates ALLOC, ST, LD, OUT, and FREE.
+    LI R0, 16       ; request 16 bytes (4 words)
+    ALLOC R1, R0    ; R1 = guest address
+    OUT R1          ; 516 (first block payload)
+
+    LI R2, 111
+    LI R3, 222
+    ST R2, [R1+0]
+    ST R3, [R1+4]
+
+    LD R4, [R1+0]
+    LD R5, [R1+4]
+    OUT R4          ; 111
+    OUT R5          ; 222
+
+    FREE R1
+
+    ; Re-allocate to verify block reuse
+    ALLOC R6, R0
+    OUT R6          ; 516
+    FREE R6
+    HALT
